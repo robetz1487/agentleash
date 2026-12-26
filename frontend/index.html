@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentLeash — Give your AI agent a wallet, not your keys</title>
+<meta name="description" content="AgentLeash is a Soroban vault on Stellar that gives an AI agent limited, revocable on-chain spending rights: per-transaction and per-period limits, a merchant allowlist, and owner approval for large payments.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Stellar Hacks: Full Orbit · Soroban · Testnet</p>
+    <h1>🐕‍🦺 AgentLeash</h1>
+    <p class="tagline">Give your AI agent a wallet, not your keys.</p>
+    <p class="lede">
+      AI agents that can pay for things are useful — and terrifying. Hand one your
+      secret key and a single prompt injection can drain the account. AgentLeash is a
+      Soroban vault that holds the funds and lets the agent spend only inside a
+      policy the owner sets on-chain: a limit per transaction, a limit per period,
+      a merchant allowlist, and owner approval for anything large. The owner can
+      revoke the agent or pause the vault at any time. The agent never holds the
+      owner's keys, so the worst case is bounded by the policy — not by the balance.
+    </p>
+    <div class="controls">
+      <button id="refresh-btn" type="button">↻ Refresh</button>
+      <label class="auto"><input type="checkbox" id="auto-refresh" checked> Auto-refresh every 20s</label>
+      <span id="meta" class="meta">Loading…</span>
+    </div>
+    <p id="contract-line" class="contract-line"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="banner" class="banner" hidden></div>
+
+  <section class="how">
+    <div class="step"><span class="step-n">1</span><h3>Owner funds the vault</h3>
+      <p>The owner deposits XLM into the AgentLeash contract and sets the agent's policy: limits, allowlist, expiry.</p></div>
+    <div class="step"><span class="step-n">2</span><h3>Agent pays within policy</h3>
+      <p>Small payments to allowlisted merchants settle instantly — the agent signs with its own key, never the owner's.</p></div>
+    <div class="step"><span class="step-n">3</span><h3>Large payments wait</h3>
+      <p>Above the approval threshold, <code>agent_pay</code> creates a pending request instead of paying. The owner approves or rejects.</p></div>
+    <div class="step"><span class="step-n">4</span><h3>Owner stays in control</h3>
+      <p>Revoke the agent, edit the allowlist, pause the vault, or withdraw everything — at any time, on-chain.</p></div>
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <h2>🏦 Vault</h2>
+      <div id="vault-body"><p class="muted">Loading…</p></div>
+    </article>
+
+    <article class="card">
+      <h2>🦮 Agent policy</h2>
+      <div id="policy-body"><p class="muted">Loading…</p></div>
+    </article>
+
+    <article class="card">
+      <h2>✅ Merchant allowlist</h2>
+      <div id="allowlist-body"><p class="muted">Loading…</p></div>
+    </article>
+
+    <article class="card">
+      <h2>👛 Accounts (Horizon)</h2>
+      <div id="accounts-body"><p class="muted">Loading…</p></div>
+    </article>
+
+    <article class="card wide">
+      <h2>🧾 Payment requests</h2>
+      <div id="requests-body"><p class="muted">Loading…</p></div>
+    </article>
+
+    <article class="card wide">
+      <h2>🎬 Demo transactions</h2>
+      <div id="demo-txs-body"><p class="muted">Loading…</p></div>
+    </article>
+  </section>
+
+  <footer>
+    <p>
+      This dashboard is <strong>read-only</strong>: it reads live Stellar testnet state via
+      Soroban RPC <code>simulateTransaction</code> (unsigned dry runs of the contract's view
+      functions) and Horizon. It holds no keys and cannot move funds. In the demo, the
+      "AI agent" is a script signing with its own testnet key — the point is that the
+      <em>contract</em>, not the agent's good behavior, enforces the limits.
+    </p>
+    <p class="muted">AgentLeash · Stellar testnet only · amounts in XLM (1 XLM = 10,000,000 stroops)</p>
+  </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

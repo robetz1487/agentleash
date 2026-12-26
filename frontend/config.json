@@ -1,0 +1,11 @@
+{
+  "agent": "GDFAS4KC66S2HLEO7JDLB6GKLUUJ2FUZQ6N2UY73KGC6KZEQMDQ6EZIW",
+  "attacker": "GDUO27JBJWONKPWWAMMGH6M7LTUEUSVX4LJWJX5TB26QXVKUKRZVMPB5",
+  "contractId": "CA24TOZACL5CAST7CQDKNUVTD5YD2SB4IMIXF3MFJ5NRLS23NPHEEXVH",
+  "explorerBase": "https://stellar.expert/explorer/testnet",
+  "horizonUrl": "https://horizon-testnet.stellar.org",
+  "merchant": "GC4XKERSKSCC5VCICGHMAAFTEOOS3YRD73H5UWCXKSP5PRLRHFRKG53S",
+  "network": "testnet",
+  "owner": "GDOX4FMELIFZFAJH5D2QEUTD7OX5OLB3EMY5IZECHIIG7RMZ24E2HIJS",
+  "rpcUrl": "https://soroban-testnet.stellar.org"
+}
