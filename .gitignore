@@ -1,0 +1,19 @@
+# Rust build output
+target/
+
+# Stellar CLI local state — contains testnet secret keys, NEVER commit
+.stellar/
+.soroban/
+
+# Secrets / local env
+*.secret
+*.key
+*.pem
+.env
+.env.*
+
+# JS (frontend is dependency-free today; keep this for safety)
+node_modules/
+
+# OS / editor noise
+.DS_Store

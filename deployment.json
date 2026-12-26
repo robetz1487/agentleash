@@ -1,0 +1,66 @@
+{
+  "contractId": "CA24TOZACL5CAST7CQDKNUVTD5YD2SB4IMIXF3MFJ5NRLS23NPHEEXVH",
+  "tokenSac": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "owner": "GDOX4FMELIFZFAJH5D2QEUTD7OX5OLB3EMY5IZECHIIG7RMZ24E2HIJS",
+  "agent": "GDFAS4KC66S2HLEO7JDLB6GKLUUJ2FUZQ6N2UY73KGC6KZEQMDQ6EZIW",
+  "merchant": "GC4XKERSKSCC5VCICGHMAAFTEOOS3YRD73H5UWCXKSP5PRLRHFRKG53S",
+  "attacker": "GDUO27JBJWONKPWWAMMGH6M7LTUEUSVX4LJWJX5TB26QXVKUKRZVMPB5",
+  "network": "testnet",
+  "txs": [
+    {
+      "label": "Deploy AgentLeash contract to testnet",
+      "hash": "5f24e06e4744e7370073666c0d718415810ce9d216917182732a2fd6ebf87668",
+      "status": "Confirmed"
+    },
+    {
+      "label": "Owner initializes vault (owner + native XLM SAC)",
+      "hash": "ecd366b6cc1aa1ebe456e979405740a0632fa93480d102e7f03baf48fd04c550",
+      "status": "Confirmed"
+    },
+    {
+      "label": "Owner deposits 100 XLM into the vault",
+      "hash": "6883da8b79d25d4c713afbe67a97fdfc1dd535e50b2c0562f703e9d104aa3e09",
+      "status": "Paid"
+    },
+    {
+      "label": "Owner sets agent leash: 10 XLM/tx, 25 XLM/hour, expires in 7 days",
+      "hash": "f9bc7501e758bb6c33fb3beb8b368eddac3abad6a49c6097c02046603028b61d",
+      "status": "Confirmed"
+    },
+    {
+      "label": "Owner allowlists the merchant for the agent",
+      "hash": "e73a6345d44f1540cc817805e5db384bec4c44badd38e9f60053b73fe32c9a1c",
+      "status": "Confirmed"
+    },
+    {
+      "label": "Agent pays merchant 4 XLM (within policy)",
+      "hash": "29a27d7dda1dddb5d9b203e964fa26f61b485dff6be25e443b7ced5513373c1f",
+      "status": "Paid"
+    },
+    {
+      "label": "Agent tries to pay attacker 4 XLM (prompt injection, not allowlisted)",
+      "hash": "46efde7f19c1dbf28bd24eaf57bf504ed6f8b13ff403cddceedd1159eb7ee3a5",
+      "status": "Reverted"
+    },
+    {
+      "label": "Agent requests 15 XLM to merchant (over per-tx limit)",
+      "hash": "63ba2ab6dbb38f35063c933e24a9e188adae2d8f0b39aa5677ac4cceffe1988a",
+      "status": "Pending"
+    },
+    {
+      "label": "Owner approves request 0 \u2014 merchant receives 15 XLM",
+      "hash": "4c066e157f922e72074636957393c1482d11f2c576fa2779453b20ef2138ad2b",
+      "status": "Approved"
+    },
+    {
+      "label": "Owner revokes the agent",
+      "hash": "121cbd56f945308b28f03705d631a88d994661df2d0758d4dff6ee4f0f9244a4",
+      "status": "Confirmed"
+    },
+    {
+      "label": "Revoked agent tries to pay merchant 1 XLM",
+      "hash": "e0384d6b21bf7faf1e02b02b5a1c662098c83c94883a4875afb3223c4f933ce0",
+      "status": "Reverted"
+    }
+  ]
+}
